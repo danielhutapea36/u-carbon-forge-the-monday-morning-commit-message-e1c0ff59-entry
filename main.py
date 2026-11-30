@@ -35,6 +35,9 @@ def validate(text):
         raise ValueError("line must be a single line with no newline characters")
     if any(ord(char) < 32 or ord(char) == 127 for char in text):
         raise ValueError("line must not contain control characters")
+    for char in ("<", ">"):
+        if char in text:
+            raise ValueError("line must not contain HTML markup: %r" % char)
     if text != text.strip():
         raise ValueError("line must not have leading or trailing whitespace")
     if not text.endswith("."):
